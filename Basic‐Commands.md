@@ -17,6 +17,7 @@ MppleOS 启动后进入命令行界面，提示符为 `>`。以下是支持的�
 | `reboot` | 重启系统 | `reboot` |
 | `RESETKB` | 重置键盘状态 | `RESETKB` |
 | `run <progname>` | 运行外部程序（预留） | `run anyname` |
+| `echo <text>` | 输出文本 | `echo Hello!` |
 
 ## 🔤 使用技巧
 
