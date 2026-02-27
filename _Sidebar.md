@@ -3,8 +3,6 @@
 ## 📖 目录
 
 - [🏠 首页](Home)
-- [🚀 快速开始](Build-Instructions)
-- [📚 用户指南](User-Guide)
 - [🔧 开发者指南](Developer-Guide)
 - [❓ FAQ](FAQ)
 - [📌 更新日志](Changelog)
