@@ -1,4 +1,4 @@
-页面 3：桌面环境（Desktop-Environment）
+Desktop-Environment
 # 桌面环境
 
 输入 `desktop` 命令即可进入 MppleOS 的文本模式桌面。
