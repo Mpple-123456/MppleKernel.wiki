@@ -1,14 +1,14 @@
 # 项目结构
 
 MppleOS 项目的主要文件及其功能说明如下：
-.
+
 ├── boot.asm # 引导程序（实模式 → 保护模式）
 ├── kernel.cpp # 内核主代码（所有功能实现）
 ├── linker.ld # 链接脚本（定义内核内存布局）
 ├── make.py # 图形化构建工具（Python + Tkinter）
 ├── install.sh # 将系统写入 USB 设备的脚本
 ├── installbash.sh # 自动安装依赖的脚本（支持多发行版）
-└── README.md # 项目简介（需自行创建）
+└── README.md # 项目简介
 
 ## 核心文件详解
 
