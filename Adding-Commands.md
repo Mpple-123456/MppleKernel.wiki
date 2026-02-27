@@ -14,7 +14,7 @@
    }
 3.（可选）更新帮助信息，在 help 命令的输出中添加一行：
 
-cpp
+```cpp
 if (strequal(cmd_buf, "help")) {
     OUT("help     - Show this help");
     OUT("clear    - Clear screen");
@@ -29,7 +29,7 @@ if (strequal(cmd_buf, "help")) {
 命令带参数
 如需解析参数（如 echo Hello），可直接操作 cmd_buf 字符串。例如：
 
-cpp
+```cpp
 if (cmd_buf[0] == 'e' && cmd_buf[1] == 'c' && cmd_buf[2] == 'h' && cmd_buf[3] == 'o' && cmd_buf[4] == ' ') {
     OUT(cmd_buf + 5);  // 输出空格后的内容
     continue;
