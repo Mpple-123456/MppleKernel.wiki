@@ -11,7 +11,6 @@ MppleOS 是一个从零开始编写的简易操作系统内核，支持基本的
 
 - [**命令行界面**](Command-Line) - 使用内置 Shell
 - [**桌面环境**](Desktop-Environment) - 体验图形化桌面
-- [**Lua 脚本**](Lua-Integration) - 在内核中运行 Lua 代码
 
 ## 🔧 开发者指南
 
