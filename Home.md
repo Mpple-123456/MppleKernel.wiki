@@ -11,8 +11,6 @@ MppleOS 是一个从零开始编写的简易操作系统内核，支持基本的
 
 - [**命令行界面**](Command-Line) - 使用内置 Shell
 - [**桌面环境**](Desktop-Environment) - 体验图形化桌面
-- [**文件系统**](File-System) - 内存文件系统操作
-- [**计算器应用**](Calculator) - 内置计算器使用说明
 - [**Lua 脚本**](Lua-Integration) - 在内核中运行 Lua 代码
 
 ## 🔧 开发者指南
@@ -21,7 +19,6 @@ MppleOS 是一个从零开始编写的简易操作系统内核，支持基本的
 - [**编译系统**](Build-System) - 使用 make.py 构建
 - [**内核架构**](Kernel-Architecture) - 内核设计原理
 - [**添加新命令**](Adding-Commands) - 扩展 Shell 功能
-- [**Lua 绑定**](Lua-Bindings) - 为内核添加 Lua API
 
 ## ❓ 常见问题
 
