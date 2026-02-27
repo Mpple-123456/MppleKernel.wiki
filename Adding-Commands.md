@@ -2,6 +2,8 @@
 
 为 MppleKernel 添加自定义命令非常简单，只需在 `kernel_main` 的命令循环中增加一个分支即可。以下以添加一个 `hello` 命令为例，该命令输出 “Hello, Mpple Kernel!”。
 
+## Tips：可能无法启动内核
+
 ## 步骤
 
 1. **打开 `kernel.cpp`**，找到 `kernel_main` 函数中的主循环（`while (1) { ... }`）。
@@ -42,4 +44,3 @@ if (cmd_buf[0] == 'e' && cmd_buf[1] == 'c' && cmd_buf[2] == 'h' && cmd_buf[3] ==
 
 如果命令需要较复杂的功能，可以将逻辑封装为单独的函数，在分支中调用。
 */
-## Tips：可能无法启动内核
