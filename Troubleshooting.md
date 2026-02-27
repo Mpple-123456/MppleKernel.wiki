@@ -66,7 +66,6 @@ BIOS 设置问题，需启用 Legacy USB Support，并选择正确的启动模�
 可能原因：Python 未安装，或缺少 Tkinter 模块。
 
 解决方法：安装 Python 3 和 Tkinter：
-    ```bash
 
     Debian/Ubuntu：sudo apt install python3 python3-tk
 
