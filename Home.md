@@ -4,8 +4,7 @@ MppleOS 是一个从零开始编写的简易操作系统内核，支持基本的
 
 ## 🚀 快速开始
 
-- [**构建 MppleOS**](Build-Instructions) - 从源码编译内核和工具
-- [**运行 MppleOS**](Running-MppleOS) - 在 QEMU 中运行或安装到 USB
+- [**构建&运行 MppleOS**](Build-Instructions) - 从源码编译内核和工具&在 QEMU 中运行或安装到 USB
 - [**基础命令**](Basic-Commands) - 学习内核支持的命令
 
 ## 📚 用户指南
