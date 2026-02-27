@@ -17,24 +17,12 @@ MppleOS 启动后进入命令行界面，提示符为 `>`。以下是支持的�
 | `reboot` | 重启系统 | `reboot` |
 | `RESETKB` | 重置键盘状态（Caps/Shift） | `RESETKB` |
 
-## 📝 文件系统命令
-
-| 命令 | 说明 | 示例 |
-|------|------|------|
-| `ls` | 列出所有文件 | `ls` |
-| `touch <name>` | 创建空文件 | `touch test.txt` |
-| `rm <name>` | 删除文件 | `rm test.txt` |
-| `write <name> <content>` | 写入文件内容 | `write test.txt Hello` |
-| `cat <name>` | 显示文件内容 | `cat test.txt` |
-
 ## 🧮 应用程序命令
 
 | 命令 | 说明 | 示例 |
 |------|------|------|
-| `calc` | 启动计算器 | `calc` |
 | `desktop` | 进入桌面环境 | `desktop` |
 | `run <progname>` | 运行外部程序 | `run calc` |
-| `lua <code>` | 执行 Lua 代码 | `lua print('Hello')` |
 
 ## 🔤 使用技巧
 
