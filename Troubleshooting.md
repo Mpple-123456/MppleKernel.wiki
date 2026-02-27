@@ -67,6 +67,7 @@ BIOS 设置问题，需启用 Legacy USB Support，并选择正确的启动模�
 
 解决方法：安装 Python 3 和 Tkinter：
     ```bash
+
     Debian/Ubuntu：sudo apt install python3 python3-tk
 
     Fedora：sudo dnf install python3 python3-tkinter
