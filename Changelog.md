@@ -1,4 +1,17 @@
-# 更新日志
+## [v1.0.4] - 2025-02-28
+### 新增
+- 项目结构调整：引入 `boot/`、`kernel/`、`build/` 文件夹，分离引导、内核和构建脚本。
+- `build.sh` 和 `make.py` 适配新目录结构，支持在 `build/` 内运行。
+- 添加 UEFI 支持选项（`--uefi`），可生成混合 ISO（需安装 `grub-efi` 和 `mtools`）。
+- `installbash.sh` 新增 `mtools` 依赖，用于 UEFI ISO 制作。
+
+### 修复
+- 修复了在 WSL 下制作 ISO 时的路径权限问题。
+- 修正了 `kernel.cpp` 中 Multiboot 头部的条件编译，确保 GRUB 版本正确。
+
+### 变更
+- 内核版本号提升至 `v1.0.4`。
+- 默认生成的镜像文件名统一为 `MppleKernel.img` / `MppleKernel.iso`。
 
 ## [v1.0.3] - 2025-02-27
 ### 新增
