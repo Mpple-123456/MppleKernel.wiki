@@ -1,10 +1,10 @@
 # Welcome to MppleOS Wiki
 
-MppleOS 是一个从零开始编写的简易操作系统内核，支持基本的命令行交互、桌面环境。本 Wiki 将帮助你了解、构建和使用 MppleOS。
+MppleKernel 是一个从零开始编写的简易操作系统内核，支持基本的命令行交互、桌面环境。本 Wiki 将帮助你了解、构建和使用 MppleKernel。
 
 ## 🚀 快速开始
 
-- [**构建&运行 MppleOS**](Build-Instructions) - 从源码编译内核和工具&在 QEMU 中运行或安装到 USB
+- [**构建&运行 MppleKernel**](Build-Instructions) - 从源码编译内核和工具&在 QEMU 中运行或安装到 USB
 - [**基础命令**](Basic-Commands) - 学习内核支持的命令
 
 ## 📚 用户指南
