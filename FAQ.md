@@ -1,85 +1,98 @@
-FAQ - 常见问题解答
-1. 构建与安装
-Q: 如何编译 MppleOS？
-A: 使用项目提供的 make.py 脚本（需 Python 3 + Tkinter）。运行 python3 make.py，点击“1. 编译内核”、“2. 链接内核”、“3. 生成二进制”、“4. 制作镜像”即可生成 MppleKernel.img。也可以一键点击“全部执行 (1-4)”。
+# 常见问题解答
 
-Q: 编译时提示找不到头文件或命令？
-A: 请确保已安装必要的开发工具：g++、nasm、ld、objcopy、qemu-system-i386。可以使用项目提供的 installbash.sh 脚本自动安装依赖（支持多种 Linux 发行版）。
+## 1. 构建与安装
 
-Q: 如何将系统安装到 USB 启动盘？
-A: 运行 sudo ./install.sh，按照提示选择目标设备（如 /dev/sdb），输入 YES 确认后即可写入。注意：该操作会销毁设备上的所有数据！
+### Q: 如何编译内核？
+A: 进入 `build/` 目录，运行 `./build.sh --grub -a` 即可编译内核并生成软盘镜像和 GRUB ISO。如果不需要 GRUB 支持，可去掉 `--grub`。
 
-Q: 可以在 Windows 上构建吗？
-A: 推荐使用 WSL（Windows Subsystem for Linux）安装 Ubuntu，然后在 WSL 中运行构建脚本。也可以在 Windows 上安装 MinGW 和 QEMU 手动编译，但 make.py 的图形界面可能无法正常运行。
+### Q: 编译时提示找不到 `kernel.cpp` 或 `linker.ld`？
+A: 请确保在 `build/` 目录下运行脚本，且 `kernel/` 文件夹与 `build/` 同级。可以通过 `ls ../kernel/` 确认文件是否存在。
+
+### Q: 如何制作 UEFI 启动镜像？
+A: 在 `build.sh` 中添加 `--uefi` 选项（需安装 `grub-efi` 和 `mtools`）。例如：
+```bash
+./build.sh --grub --uefi -a
+此命令会生成同时支持 BIOS 和 UEFI 的混合 ISO。
+
+Q: 安装依赖时提示找不到包？
+A: 请检查您的 Linux 发行版是否在支持列表中。脚本支持 Debian/Ubuntu、Fedora、Arch、openSUSE、Alpine。如果您的发行版不在列表中，请手动安装以下软件：
+
+g++, ld, objcopy (binutils)
+
+nasm
+
+qemu-system-i386
+
+python3, python3-tk
+
+grub-common, grub-pc-bin, xorriso（用于 ISO）
+
+grub-efi, mtools, ovmf（用于 UEFI）
+
+Q: 如何将内核安装到 USB 设备？
+A: 运行根目录下的 install.sh 脚本（需要 root 权限）：
+
+bash
+sudo ./install.sh
+按照提示选择目标设备（如 /dev/sdb），输入 YES 确认后写入。警告：该操作会销毁设备上的所有数据！
 
 2. 运行与使用
-Q: 启动后屏幕显示“Kernel loaded successfully!”但黑屏？
-A: 这通常是内核未正确执行。可能原因：
+Q: QEMU 启动后黑屏或无响应？
+A: 尝试使用 ISO 镜像启动（./build.sh -r 默认优先 ISO）。如果仍然黑屏，可在 kernel_main 开头添加调试输出，例如：
 
-引导扇区读取的扇区数不足（boot.asm 中 mov al, 100 应足够，但如果内核超过 50KB 需调整）。
-
-内核入口地址错误（链接脚本 linker.ld 应设置为 0x10000）。
-
-内核代码本身存在 bug。建议先在 kernel_main 开头添加直接写显存的调试字符（如显示 'K'）来确认内核是否被调用。
-
-Q: 输入命令后无响应或显示乱码？
-A: 检查键盘是否被正确识别。MppleOS 使用 PS/2 键盘轮询，在真实硬件上需确保 BIOS 中启用 Legacy USB Support。在 QEMU 中默认支持。
-
-Q: run 命令总是提示“Program not found”？
-A: run 命令为预留功能，当前内核未包含任何外部程序。如果你想添加自己的程序，需要修改内核，将程序二进制合并到内核映像，并在 programs 数组中添加对应条目。
+cpp
+volatile uint16_t* debug = (uint16_t*)0xB8000;
+debug[0] = (0x0F << 8) | 'K';
+重新编译运行，观察左上角是否出现 K。如果没有，说明引导程序未正确跳转；如果有，问题在后续代码中。
 
 Q: 如何退出桌面环境？
 A: 在桌面中按数字键 1（EXIT）即可返回命令行。
 
-Q: 为什么我的键盘 Caps Lock 灯不亮，但输入是大写？
-A: MppleOS 通过软件维护 Caps Lock 状态，不会更新键盘指示灯。屏幕右上角会显示 CAPS 提示，表示大写锁定已开启。再按一次 Caps Lock 即可关闭。
+Q: 为什么 Caps Lock 灯不亮，但输入是大写？
+A: Mpple Kernel 不控制键盘指示灯，但屏幕右上角会显示 CAPS 提示。再次按 Caps Lock 可切换状态。
 
-Q: 如何重启或关机？
-A: 输入 reboot 重启，输入 poweroff 或 shutdown 关机（QEMU 中会退出模拟器，真实硬件上可能无效，需使用键盘控制器复位）。
+Q: reboot 或 poweroff 命令在真实硬件上无效？
+A: 这些命令使用键盘控制器复位或 QEMU 专用端口，在真实硬件上可能无法正常工作。如需重启，可手动按机箱重启键。
 
 3. 功能与定制
-Q: MppleOS 支持文件系统吗？
-A: 当前版本未启用文件系统，但代码中预留了内存文件系统结构。开发者可以自行启用并添加 ls, touch 等命令。
-
-Q: 支持运行 Lua 脚本吗？
-A: 当前版本未集成 Lua。如需 Lua 支持，请参考 Wiki 中的 Lua 集成指南自行添加。
-
 Q: 如何添加自己的命令？
-A: 在 kernel_main 的命令循环中添加新的 if 分支即可。例如：
+A: 在 kernel.cpp 中 kernel_main 的命令循环里添加新的 if 分支即可。详细步骤请参考 Wiki 的“添加新命令”页面。
 
-c
-if (strequal(cmd_buf, "mycmd")) {
-    OUT("My command executed!");
-    continue;
-}
 Q: 如何修改启动 Logo？
-A: 修改 draw_logo 函数中的 logo 数组即可。
+A: 修改 draw_logo 函数中的 logo 数组即可。注意保持每行长度不超过屏幕宽度（80 字符）。
+
+Q: 内核支持文件系统吗？
+A: 当前版本未启用文件系统，但代码中预留了内存文件系统的结构，开发者可自行实现。
+
+Q: 如何添加 Lua 脚本支持？
+A: 需要将 Lua 源码集成到内核中，并修改编译脚本。具体可参考 Wiki 中的“Lua 集成”指南（需自行创建）。
 
 4. 故障排除
-Q: 内核崩溃，显示红色“KERNEL PANIC”信息然后重启？
-A: 这是内核的 panic 机制被触发，通常是由于代码中某个断言失败（如空指针访问）。请根据屏幕上的错误信息定位问题。常见原因：
+Q: 内核崩溃，显示红色“KERNEL PANIC”信息后重启？
+A: 这是 panic 机制被触发，通常由于断言失败（如空指针、数组越界）。请根据屏幕上的错误信息定位代码。例如，如果提示 strequal: NULL argument，检查调用 strequal 的地方是否传入了空指针。
 
-未初始化的指针
+Q: GRUB 引导时报错 “no multiboot header found”？
+A: 请确保编译时使用了 --grub 选项（定义 -DGRUB），并且 kernel.elf 中包含 .multiboot 段。可通过以下命令验证：
 
-数组越界
+bash
+objdump -h kernel.elf | grep multiboot
+如果缺失，可在 kernel.cpp 中为 Multiboot 结构体添加 __attribute__((used)) 强制保留。
 
-调用了未定义的函数
+Q: 制作 ISO 时提示 “mformat: command not found”？
+A: 需要安装 mtools 包：
 
-Q: QEMU 启动后卡在“Booting from Hard Disk...”？
-A: 可能是引导程序未正确写入或磁盘映像损坏。请重新执行 make.py 的“制作镜像”步骤，或手动检查 boot.bin 和 kernel.bin 是否存在。
+bash
+sudo apt install mtools   # Debian/Ubuntu
+sudo dnf install mtools   # Fedora
+sudo pacman -S mtools     # Arch
+Q: 在 WSL 中制作 ISO 失败，提示权限错误？
+A: 脚本会自动检测当前目录是否在 /mnt/ 下，并使用临时目录 /tmp 生成 ISO，最后复制回原目录。如果仍然失败，请手动将项目复制到 WSL 原生文件系统（如 /home/用户名/）再运行。
 
-Q: 在真实硬件上启动时显示“Failed to load kernel”？
-A: 引导程序读取扇区失败。可能原因：
+Q: 如何报告问题？
+A: 请访问 GitHub 仓库的 Issues 页面，提供以下信息：
 
-U 盘不被识别，尝试更换 USB 接口或使用 USB-HDD 模式。
+问题描述和重现步骤
 
-引导扇区数不足，尝试在 boot.asm 中增大 mov al, 的值（例如 120 扇区）。
+内核版本和构建环境
 
-磁盘几何参数不匹配，尝试使用 LBA 读取（代码中已支持，但可能需要修改）。
-
-5. 其他
-Q: MppleOS 的版本号含义？
-A: 版本号遵循 主版本.次版本.修订号 格式。当前最新稳定版为 v1.0.3。
-
-Q: 如何报告问题或贡献代码？
-A: 请访问 GitHub 仓库的 Issues 页面提交问题，或通过 Pull Request 贡献代码。欢迎任何形式的反馈！
+相关日志或截图
