@@ -37,11 +37,11 @@ MppleKernel 提供了图形化构建工具 `make.py`，可自动完成编译、�
 手动构建（备选）
 如果无法使用图形界面，也可手动执行命令：
 
-    g++ -m32 -ffreestanding -nostdlib -fno-builtin -fno-exceptions -fno-rtti -O2 -c kernel.cpp -o kernel.o - std=c++11
-    ld -m elf_i386 -T linker.ld -o kernel.elf kernel.o
-    objcopy -O binary kernel.elf kernel.bin
-    nasm -f bin boot.asm -o boot.bin
-    dd if=/dev/zero of=MppleKernel.img bs=512 count=2880
-    dd if=boot.bin of=MppleKernel.img conv=notrunc
-    dd if=kernel.bin of=MppleKernel.img seek=1 conv=notrunc
-    qemu-system-i386 -drive format=raw,file=MppleKernel.img -fda MppleKernel.img -snapshot
+  g++ -m32 -ffreestanding -nostdlib -fno-builtin -fno-exceptions -fno-rtti -O2 -c kernel.cpp -o kernel.o - std=c++11
+  ld -m elf_i386 -T linker.ld -o kernel.elf kernel.o
+  objcopy -O binary kernel.elf kernel.bin
+  nasm -f bin boot.asm -o boot.bin
+  dd if=/dev/zero of=MppleKernel.img bs=512 count=2880
+  dd if=boot.bin of=MppleKernel.img conv=notrunc
+  dd if=kernel.bin of=MppleKernel.img seek=1 conv=notrunc
+  qemu-system-i386 -drive format=raw,file=MppleKernel.img -fda MppleKernel.img -snapshot
